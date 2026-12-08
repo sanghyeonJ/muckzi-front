@@ -22,68 +22,71 @@ import NotFoundPage from "./pages/NotFoundPage";
 
 import { Toaster } from "sonner";
 import AdminLayout from "./components/AdminLayout";
+import ServerWakeGate from "./components/ServerWakeGate";
 
 function App() {
   return (
     <BrowserRouter>
       <Toaster />
-      <Header />
-      <Routes>
-        <Route path="/" element={<MainPage />} />
-        <Route path="/login" element={<LoginPage />} />
-        <Route path="/signup" element={<SignupPage />} />
-        <Route
-          path="/mypage"
-          element={
-            <PrivateRoute>
-              <MyPage />
-            </PrivateRoute>
-          }
-        />
-        <Route 
-          path="/mypage/withdraw"
-          element={
-            <PrivateRoute>
-              <WithdrawPage />
-            </PrivateRoute>
-          }
-        />
-        <Route path="/posts" element={<PostListPage />} />
-        <Route path="/posts/:postId" element={<PostDetailPage />} />
-        <Route 
-          path="posts/write"
-          element={
-            <PrivateRoute>
-              <PostWritePage />
-            </PrivateRoute>
-          }
-        />
-        <Route 
-          path="/posts/:postId/edit"
-          element={
-            <PrivateRoute>
-              <PostWritePage />
-            </PrivateRoute>
-          }
-        />
+      <ServerWakeGate>
+        <Header />
+        <Routes>
+          <Route path="/" element={<MainPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/signup" element={<SignupPage />} />
+          <Route
+            path="/mypage"
+            element={
+              <PrivateRoute>
+                <MyPage />
+              </PrivateRoute>
+            }
+          />
+          <Route 
+            path="/mypage/withdraw"
+            element={
+              <PrivateRoute>
+                <WithdrawPage />
+              </PrivateRoute>
+            }
+          />
+          <Route path="/posts" element={<PostListPage />} />
+          <Route path="/posts/:postId" element={<PostDetailPage />} />
+          <Route 
+            path="posts/write"
+            element={
+              <PrivateRoute>
+                <PostWritePage />
+              </PrivateRoute>
+            }
+          />
+          <Route 
+            path="/posts/:postId/edit"
+            element={
+              <PrivateRoute>
+                <PostWritePage />
+              </PrivateRoute>
+            }
+          />
 
-        <Route 
-          path="/admin"
-          element={
-            <AdminRoute>
-              <AdminLayout />
-            </AdminRoute>
-          }
-        >
-          <Route index element={<AdminDashboardPage />} />
-          <Route path="users" element={<AdminUserPage />} />
-          <Route path="posts" element={<AdminPostPage />} />
-          <Route path="comments" element={<AdminCommentPage />} />
-          <Route path="reviews" element={<AdminReviewPage />} />
-        </Route>
+          <Route 
+            path="/admin"
+            element={
+              <AdminRoute>
+                <AdminLayout />
+              </AdminRoute>
+            }
+          >
+            <Route index element={<AdminDashboardPage />} />
+            <Route path="users" element={<AdminUserPage />} />
+            <Route path="posts" element={<AdminPostPage />} />
+            <Route path="comments" element={<AdminCommentPage />} />
+            <Route path="reviews" element={<AdminReviewPage />} />
+          </Route>
 
-        <Route path="*" element={<NotFoundPage />} />
-      </Routes>
+          <Route path="*" element={<NotFoundPage />} />
+        </Routes>
+      </ServerWakeGate>
     </BrowserRouter>
   );
 }
